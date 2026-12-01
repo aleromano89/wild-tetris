@@ -65,6 +65,18 @@ test.describe('Layout pagina di gioco (browser)', () => {
     expect(sidebarBox.x).toBeGreaterThanOrEqual(boardBox.x + boardBox.width);
   });
 
+  test('sidebar larga 440px da 1280px in su, 220px sotto', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'solo desktop');
+    const sidebar = page.getByRole('complementary', { name: 'Pannello di gioco' });
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    expect((await sidebar.boundingBox()).width).toBeCloseTo(440, 0);
+    await expect(sidebar).toBeInViewport();
+
+    await page.setViewportSize({ width: 1279, height: 900 });
+    expect((await sidebar.boundingBox()).width).toBeCloseTo(220, 0);
+  });
+
   test('nessuno scroll orizzontale', async ({ page }) => {
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth

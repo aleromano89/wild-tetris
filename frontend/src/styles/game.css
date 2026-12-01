@@ -170,6 +170,13 @@
   width: 220px;
 }
 
+/* desktop ampio: sidebar a doppia larghezza */
+@media (min-width: 1280px) {
+  .game__side {
+    width: 440px;
+  }
+}
+
 .card {
   padding: 14px 16px;
   background: var(--surface);
