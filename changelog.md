@@ -3,6 +3,10 @@
 Registro delle feature e modifiche del progetto.
 
 
+## 2026-11-17 — Pannello laterale più largo su desktop
+
+- **Modificato** su schermi desktop larghi almeno 1280px il pannello laterale a destra della griglia è largo il doppio (440px invece di 220px).
+
 ## 2026-11-17 — Scelta dello stile dei mattoni
 
 - **Aggiunto** riquadro «Stile mattoni» nel pannello di gioco con stili classico (quello di prima, predefinito), cubi di ghiaccio e legno. La scelta resta salvata nel browser; durante la partita è bloccata, in pausa si può cambiare.

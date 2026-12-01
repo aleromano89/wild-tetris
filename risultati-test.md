@@ -2,6 +2,24 @@
 
 Registro delle esecuzioni dei test.
 
+## 2026-11-17 — Pannello laterale più largo su desktop
+
+### Unit / componenti (Vitest) — `docker compose exec node npm test`
+
+| File | Test | Esito |
+|------|------|-------|
+| test esistenti | 187 | ✅ |
+
+### Browser (Playwright) — `docker compose run --rm e2e` + pulizia punteggi `e2e-...`
+
+| File | Desktop | Mobile |
+|------|---------|--------|
+| `e2e/layout.spec.js` «sidebar larga 440px…» (nuovo) | ✅ | — (solo desktop) |
+| tutti gli altri spec | ✅ | ✅ |
+| **Totale** | | **67 passati** |
+
+Ciclo TDD: nuovo test eseguito prima in rosso (sidebar a 220px a 1280px), verde dopo la media query.
+
 ## 2026-11-17 — Scelta dello stile dei mattoni
 
 ### Unit / componenti (Vitest) — `docker compose exec node npm test`
