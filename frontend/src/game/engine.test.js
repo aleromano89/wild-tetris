@@ -74,6 +74,13 @@ describe('tick (caduta automatica)', () => {
     expect(next.piece.col).toBe(game.piece.col);
   });
 
+  it('dopo un passo la scia contiene le celle lasciate libere', () => {
+    // con  spawnPiece('O')  usiamo un quadrato
+    const game = { ...createGame(rng), piece: spawnPiece('O') };
+    const next = tick(game);
+    expect(next.trail).toEqual([[0, 4], [0, 5]]);
+  });
+
   it('non modifica lo stato originale (funzione pura)', () => {
     const game = createGame(rng);
     const snapshot = JSON.stringify(game);

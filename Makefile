@@ -1,4 +1,8 @@
-.PHONY: e2e clean-e2e-scores
+.PHONY: build e2e clean-e2e-scores
+
+# Compilazione frontend (vite build) dentro il container node. Richiede lo stack avviato.
+build:
+	docker compose exec -T node npm run build
 
 # Test nel browser (Playwright). Richiede lo stack avviato.
 # Prima e dopo (anche se falliscono) cancella i punteggi di test (nome "e2e-...").

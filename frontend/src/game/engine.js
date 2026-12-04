@@ -18,11 +18,26 @@ import { HARD_DROP_POINTS, SOFT_DROP_POINTS, lineClearPoints } from './scoring';
 
 /** Celle occupate dal pezzo, come coppie [riga, colonna] sulla griglia. */
 export function getPieceCells({ shape, row, col }) {
-  const cells = [];
-  shape.forEach((line, r) =>
-    line.forEach((filled, c) => {
-      if (filled) cells.push([row + r, col + c]);
-    })
+  const cells = [];  
+  shape.forEach((line, r) => {
+
+    //line è la singola riga della matrice che rappresenta il blocco
+    // r è l'indice del vettore line corrispondente
+    //es. per il quadrato abbiamo [1,1] e [1,1] , r va da 0 a 1
+    // anche ruotando il blocco, la max dimensione è due
+        console.log("line", line);
+        console.log("r", r);
+
+        line.forEach((filled, c) => {
+          if (filled)
+          {
+            console.log("array da pushare", [row + r, col + c]);
+            // row aumenta a ogni chiamata, per ogni scatto
+            // quando il blocco è lo stesso cambia solo row
+            cells.push([row + r, col + c]);
+          }
+        })
+  }
   );
   return cells;
 }
@@ -64,6 +79,7 @@ export function createGame(rng = Math.random) {
     score: 0,
     lines: 0,
     level: 1,
+    trail: []
   };
 }
 
@@ -100,7 +116,14 @@ export function tick(state) {
   if (state.status !== 'running') return state;
 
   const moved = { ...state.piece, row: state.piece.row + 1 };
-  if (!collides(state.board, moved)) return { ...state, piece: moved };
+
+  if (!collides(state.board, moved)) {
+    const before = getPieceCells(state.piece);
+    const now = getPieceCells(moved);
+    const trail = before.filter(([r, c]) => !now.some(([nr, nc]) => nr === r && nc === c));
+
+   return { ...state, piece: moved, trail };
+  } 
   return lockAndSpawn(state);
 }
 

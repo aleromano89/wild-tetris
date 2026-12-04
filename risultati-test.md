@@ -2,6 +2,17 @@
 
 Registro delle esecuzioni dei test.
 
+## 2026-12-04 — Scia del pezzo in caduta (in corso)
+
+### Browser (Playwright) — `make e2e`
+
+| File | Desktop | Mobile |
+|------|---------|--------|
+| tutti i file (nessun test nuovo) | ✅ | ✅ |
+| **Totale** | | **66 passati**, 34 saltati |
+
+Test unit / componenti (Vitest) non eseguiti in questa sessione.
+
 ## 2026-11-17 — Scelta dello stile dei mattoni
 
 ### Unit / componenti (Vitest) — `docker compose exec node npm test`
