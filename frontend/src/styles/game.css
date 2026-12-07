@@ -458,6 +458,12 @@ kbd {
 .grid__cell--J { --piece: #ff9f5a; }
 .grid__cell--L { --piece: #4fd1d9; }
 
+.grid__cell--K[data-filled='false'] {
+  --piece: #ff6f91;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--piece) 100%, white 25%), var(--piece));
+  opacity: 0.3;
+}
+
 /* ---------- Stili dei mattoni (scelta nel pannello «Stile mattoni») ----------
    Classico: la regola sopra (gradiente lucido con alone), usata anche come base.
    Gli altri stili la sostituiscono tramite la classe bricks--<stile> sulla griglia. */
