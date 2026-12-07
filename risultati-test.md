@@ -2,6 +2,25 @@
 
 Registro delle esecuzioni dei test.
 
+## 2026-12-07 — Scia del pezzo in caduta (in corso)
+
+Rendering della scia: `getVisibleBoard` sovrappone le celle di `trail` (valore `K`) solo sulle celle vuote; in `Grid` le celle `K` hanno `data-filled="false"`.
+
+### Browser (Playwright) — `make e2e`
+
+| Esecuzione | Esito |
+|------------|-------|
+| 1ª (scia scritta in griglia, `data-filled="true"`) | ❌ 8 falliti, 58 passati, 34 saltati — le celle della scia risultavano piene (`falling`, `keys`, `mobile`) |
+| 2ª (scia esclusa da `data-filled`) | ❌ 3 falliti, 63 passati, 34 saltati — dopo la rotazione la scia copriva il pezzo (`keys.spec.js` desktop/mobile, `mobile.spec.js`) |
+| 3ª (scia solo sulle celle vuote) | ✅ **66 passati**, 34 saltati |
+
+### Unit / componenti (Vitest) — `docker compose exec node npx vitest run`
+
+| Esecuzione | Esito |
+|------------|-------|
+| dopo la 1ª esecuzione e2e | ❌ 18 falliti, 171 passati (189) — `App.keys`, `App.touch`, `App.fall`, `engine.test.js` › `getVisibleBoard` |
+| dopo la 3ª esecuzione e2e | ❌ 1 fallito, 188 passati (189) — `engine.test.js` › `getVisibleBoard` › «restituisce solo le 20 righe visibili con il pezzo corrente sovrapposto» (conta anche le celle `K`) |
+
 ## 2026-12-04 — Scia del pezzo in caduta (in corso)
 
 ### Browser (Playwright) — `make e2e`

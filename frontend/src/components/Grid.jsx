@@ -19,7 +19,7 @@ export default function Grid({ cells, label, className = '' }) {
               role="gridcell"
               key={c}
               className={`grid__cell${cell ? ` grid__cell--${cell}` : ''}`}
-              data-filled={cell ? 'true' : 'false'}
+              data-filled={(cell && cell !='K') ? 'true' : 'false'}
             />
           ))}
         </div>

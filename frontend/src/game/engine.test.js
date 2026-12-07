@@ -145,6 +145,13 @@ describe('getVisibleBoard', () => {
     expect(s.board.flat().filter(Boolean)).toHaveLength(0); // la griglia non viene modificata
   });
 
+  it('non modifica lo stato originale (funzione pura)', () => {
+    const game = createGame(rng);
+    const snapshot = JSON.stringify(game);
+    const visible = getVisibleBoard(game);
+    expect(JSON.stringify(game)).toBe(snapshot);
+  });
+
   it('le celle del pezzo nella zona nascosta non sono visibili', () => {
     const s = createGame(rng);
     const hiddenCells = getPieceCells(s.piece).filter(([r]) => r < HIDDEN_ROWS).length;

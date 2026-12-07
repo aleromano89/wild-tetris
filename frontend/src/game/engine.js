@@ -130,7 +130,12 @@ export function tick(state) {
 /** Righe visibili con il pezzo corrente sovrapposto (per il rendering). */
 export function getVisibleBoard(state) {
   const board = state.status === 'running' ? lockPiece(state.board, state.piece) : state.board;
-  return board.slice(HIDDEN_ROWS);
+  board.slice(HIDDEN_ROWS);
+  const boardCopy = board.map((line) => [...line]);
+  state.trail.forEach(([r, c]) => {
+    boardCopy[r][c] = (boardCopy[r][c]) ?? "K";
+  });
+  return boardCopy.slice(HIDDEN_ROWS);
 }
 
 /** Griglia 4×4 dell'anteprima con il pezzo centrato. */
