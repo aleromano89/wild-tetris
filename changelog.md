@@ -3,6 +3,10 @@
 Registro delle feature e modifiche del progetto.
 
 
+## 2026-12-10 — Sicurezza: porta MariaDB solo locale
+
+- **Modificato** MariaDB raggiungibile dall'host solo da `localhost` (porta non più esposta alla rete locale).
+
 ## 2026-11-17 — Scelta dello stile dei mattoni
 
 - **Aggiunto** riquadro «Stile mattoni» nel pannello di gioco con stili classico (quello di prima, predefinito), cubi di ghiaccio e legno. La scelta resta salvata nel browser; durante la partita è bloccata, in pausa si può cambiare.
